@@ -1,0 +1,28 @@
+{
+  "name": "sigilen-quickstart",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start:api": "tsx src/api.ts",
+    "start:web": "tsx src/web.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:e2e": "playwright test --config e2e/playwright.config.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "@sigilen/api": "https://github.com/Tanver-Hasan/sigilen-api-nodejs/releases/download/v0.1.0-alpha.0/sigilen-api-0.1.0-alpha.0.tgz",
+    "@sigilen/server": "https://github.com/Tanver-Hasan/sigilen-server-nodejs/releases/download/v0.1.0-alpha.0/sigilen-server-0.1.0-alpha.0.tgz",
+    "hono": "^5.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
