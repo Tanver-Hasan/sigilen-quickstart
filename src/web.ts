@@ -13,7 +13,7 @@ const server = createSigilenServer({
   clientAuth:
     config.privateKeyPem !== undefined
       ? { method: "private_key_jwt", privateKey: config.privateKeyPem, kid: config.privateKeyKid }
-      : { method: "client_secret_basic", clientSecret: config.clientSecret as string },
+      : { method: "client_secret_basic", clientSecret: config.clientSecret ?? "" },
   session: { secret: config.sessionSecret },
   baseUrl: config.baseUrl,
   scope: `openid profile email offline_access ${config.readScope} ${config.writeScope} ${config.adminScope}`,
@@ -39,7 +39,7 @@ app.get("/", (c) => {
   const auth = getSigilen(c);
   if (auth === null || !auth.isAuthenticated) {
     return c.html(
-      page("Sigilen Quickstart", `<p><a href="/auth/login">Log in</a> · <a href="/auth/login?screen_hint=signup">Sign up</a></p>`),
+      page("Sigilen Quickstart", `<p><a href="/auth/login">Log in</a> · <a href="/auth/signup">Sign up</a></p>`),
     );
   }
   const user = auth.user ?? {};
@@ -60,7 +60,9 @@ app.get("/profile", requiresAuth(), (c) => {
 });
 
 async function callApi(path: string, init: RequestInit, auth: ReturnType<typeof getSigilen>): Promise<Response> {
-  const access = await auth!.getAccessToken({ resource: config.audience });
+  // requiresAuth() runs first, so auth is always set here.
+  if (auth === null) throw new Error("not signed in");
+  const access = await auth.getAccessToken({ resource: config.audience });
   const headers = new Headers(init.headers);
   headers.set("authorization", `${access.tokenType} ${access.accessToken}`);
   return fetch(`${config.apiUrl}${path}`, { ...init, headers });
