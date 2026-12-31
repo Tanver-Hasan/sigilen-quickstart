@@ -63,9 +63,10 @@ async function callApi(path: string, init: RequestInit, auth: ReturnType<typeof 
   // requiresAuth() runs first, so auth is always set here.
   if (auth === null) throw new Error("not signed in");
   const access = await auth.getAccessToken({ resource: config.audience });
+  if (access.tokenType !== "Bearer") throw new Error("This loopback example requires a bearer grant");
   const headers = new Headers(init.headers);
   headers.set("authorization", `${access.tokenType} ${access.accessToken}`);
-  return fetch(`${config.apiUrl}${path}`, { ...init, headers });
+  return fetch(`${config.apiUrl}${path}`, { ...init, headers, redirect: "manual", signal: AbortSignal.timeout(5000) });
 }
 
 app.get("/orders", requiresAuth(), async (c) => {

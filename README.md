@@ -29,10 +29,12 @@ browser ──► web app :3000 (@sigilen/server) ──► Orders API :8787 (@s
 npm install
 ```
 
-The two SDKs are fetched from their GitHub release assets
-(`…/releases/download/v0.1.0-alpha.0/sigilen-*.tgz`), so nothing else needs to
-be checked out or linked. Once the packages are on npm, swap the URLs in
-`package.json` for normal version ranges.
+The lockfile pins the built GitHub releases of
+[`@sigilen/server` alpha.1](https://github.com/Tanver-Hasan/sigilen-server-nodejs/releases/tag/v0.1.0-alpha.1)
+and [`@sigilen/api` alpha.0](https://github.com/Tanver-Hasan/sigilen-api-nodejs/releases/tag/v0.1.0-alpha.0).
+No SDK checkout or local linking is needed. This loopback demo uses bearer
+grants and a separate audience identifier. For DPoP use an HTTPS API at
+the resource origin and call `grant.fetch()` instead of setting a header.
 
 ## Registering in the Sigilen console
 
